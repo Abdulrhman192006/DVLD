@@ -70,7 +70,7 @@ namespace DVLD_Project
         {
             string UserInfo = $"{txtUserName.Text.Trim()}|{txtPassword.Text.Trim()}";
 
-            if (clsUtil.WriteInFile("CurrentUser.txt", UserInfo))
+            if (clsUtil.WriteInRegistry("HKEY_CURRENT_USER\\SOFTWARE\\DVLDUserPasswordUserName", UserInfo, "CurrentUser"))
             {
                 return true;
             }
@@ -79,7 +79,7 @@ namespace DVLD_Project
         }
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            
+
 
             if (CheckLogInInfo())
             {
@@ -101,7 +101,7 @@ namespace DVLD_Project
                 //we delete the file content for the current user id
                 else
                 {
-                    if (!clsUtil.DeleteFileContent("CurrentUser.txt"))
+                    if (!clsUtil.DeleteRegisrtyContent("SOFTWARE\\DVLDUserPasswordUserName", "CurrentUser"))
                     {
                         MessageBox.Show("Error Deleting Remember Me User Info", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -132,7 +132,7 @@ namespace DVLD_Project
 
 
         private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)
-        {
+       {
             // Check if the pressed key is Enter (character code 13)
             if (e.KeyChar == (char)13)
             {
@@ -156,7 +156,16 @@ namespace DVLD_Project
             txtUserName.Select();
 
             string[] UserInfo = null;
-            if ((UserInfo = clsUtil.ReadOneLineFromFile("CurrentUser.txt")) != null)
+            //if ((UserInfo = clsUtil.ReadOneLineFromFile("CurrentUser.txt")) != null)
+            //{
+            //    txtUserName.Text = UserInfo[0];
+            //    txtPassword.Text = UserInfo[1];
+            //}
+
+
+            //Storing user info in Windows Registry
+            if (((UserInfo = clsUtil.ReadKeyValueFromRegistry(
+                "HKEY_CURRENT_USER\\SOFTWARE\\DVLDUserPasswordUserName", "CurrentUser")) != null))
             {
                 txtUserName.Text = UserInfo[0];
                 txtPassword.Text = UserInfo[1];

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using DVLD_Project.Properties;
+using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.IO;
-using DVLD_Project.Properties;
-using System.Drawing;
 
 namespace DVLD_Project.Golbal_Functions
 {
@@ -16,11 +17,11 @@ namespace DVLD_Project.Golbal_Functions
         {
             public string Name { get; set; }
             public string ColumnName { get; set; }
-            public string PlaceHolderText {  get; set; }
+            public string PlaceHolderText { get; set; }
             public Image TextBoxIcon { get; set; }
 
 
-            public FilterdItemsCB(string name, string columnName,string placetext , Image image )
+            public FilterdItemsCB(string name, string columnName, string placetext, Image image)
             {
                 Name = name;
                 ColumnName = columnName;
@@ -124,9 +125,9 @@ namespace DVLD_Project.Golbal_Functions
                 using (StreamReader Reader = new StreamReader(FileName))
                 {
                     string line;
-                   if((line = Reader.ReadLine()) != null)
+                    if ((line = Reader.ReadLine()) != null)
                     {
-                        string [] LineInfo = line.Split('|');
+                        string[] LineInfo = line.Split('|');
                         return LineInfo;
                     }
                     else
@@ -141,6 +142,42 @@ namespace DVLD_Project.Golbal_Functions
             else
                 return null;
         }
+
+
+        public static string[] SplitText(string input, char separator)
+        {
+            // If the input is null, return an empty array to prevent crashes
+            if (input == null) return Array.Empty<string>();
+
+            // Splits the string by the specified character
+            return input.Split(separator);
+        }
+        public static string[] ReadKeyValueFromRegistry(string KeyPath, string ValueName)
+        {
+
+            try
+            {
+                string ValueData = Registry.GetValue(KeyPath, ValueName, null)?.ToString();
+
+                if (ValueData != null)
+                {
+
+                    return SplitText(ValueData, '|');
+                }
+                else
+                {
+                    return null;
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                return null;
+            }
+
+        }
+
 
         public static bool WriteInFile(string FileName, string FileText)
         {
@@ -162,6 +199,41 @@ namespace DVLD_Project.Golbal_Functions
         }
 
 
+        public static bool WriteInRegistry(string KeyName, string FileText, string ValueName)
+        {
+            //string path = @"HKEY_LOCAL_MACHINE\SOFTWARE\YourSoftware"; //must have permessions
+
+            string ValueData = FileText;
+
+            try
+            {
+                Registry.SetValue(KeyName, ValueName, ValueData, RegistryValueKind.String);
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+
+        }
+
+        public static bool CheckSubKeyIfExist(string KeyPath)
+        {
+            // Open the subkey
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(KeyPath))
+            {
+                if (key != null)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+
         public static bool DeleteFileContent(string FileName)
         {
             if (CheckFileIfExist(FileName))
@@ -180,5 +252,28 @@ namespace DVLD_Project.Golbal_Functions
                 return false;
 
         }
+
+
+        public static bool DeleteRegisrtyContent(string KeyPath, string KeyValue)
+        {
+
+
+            // Open the subkey with write access (the second parameter must be true)
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(KeyPath, true))
+            {
+                if (key != null)
+                {
+                    // Deletes the value named "LicenseKey"
+                    key.DeleteValue(KeyValue, throwOnMissingValue: false);
+                    return true;
+                }
+                else
+                    return false;
+            }
+
+        }
+
+
+
     }
 }

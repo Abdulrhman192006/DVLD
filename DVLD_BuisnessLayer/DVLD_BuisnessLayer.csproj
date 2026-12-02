@@ -73,6 +73,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Common Methods Layer\Common Methods Layer.csproj">
+      <Project>{fba488f8-7a95-41d7-9a79-7fb14eedf2c6}</Project>
+      <Name>Common Methods Layer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DVLD_DataAccess\DVLD_DataAccess.csproj">
       <Project>{bc17633e-3bc0-4bea-b472-ecd440c1cb2b}</Project>
       <Name>DVLD_DataAccess</Name>

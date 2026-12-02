@@ -38,7 +38,6 @@
             this.cntrlShceduleTest1.Name = "cntrlShceduleTest1";
             this.cntrlShceduleTest1.Size = new System.Drawing.Size(764, 807);
             this.cntrlShceduleTest1.TabIndex = 0;
-            this.cntrlShceduleTest1.TestTypeID = clsTestTypes.TestType.PracticalTest;
             // 
             // frmAddUpdateScheduleTest
             // 

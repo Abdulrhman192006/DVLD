@@ -499,6 +499,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Common Methods Layer\Common Methods Layer.csproj">
+      <Project>{fba488f8-7a95-41d7-9a79-7fb14eedf2c6}</Project>
+      <Name>Common Methods Layer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DVLD_BuisnessLayer\DVLD_BuisnessLayer.csproj">
       <Project>{f99bafad-e407-4d29-b8b5-09e7322b5606}</Project>
       <Name>DVLD_BuisnessLayer</Name>

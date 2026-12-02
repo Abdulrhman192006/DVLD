@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,8 +18,11 @@ namespace DVLD_BuisnessLayer
         public string UserName { get; set; }
         public bool IsActive { get; set; }
 
-        enum enMode { Add = 0 , Update = 1 }
+        enum enMode { Add = 0, Update = 1 }
         enMode Mode;
+
+
+        private bool IsPasswordChanged; //this will be used to indicate the BLL that the users password is changed 
         public clsUsers()
         {
             UserID = -1;
@@ -62,7 +67,7 @@ namespace DVLD_BuisnessLayer
             string password = null;
             bool isActive = false;
 
-            if (clsUsersDataLayer.GetUserByUserName(ref UserID, ref PersonID,  UserName, ref password, ref isActive))
+            if (clsUsersDataLayer.GetUserByUserName(ref UserID, ref PersonID, UserName, ref password, ref isActive))
 
                 return new clsUsers(UserID, PersonID, password, UserName, isActive);
             else
@@ -76,6 +81,7 @@ namespace DVLD_BuisnessLayer
             int PersonID = -1;
             bool isActive = false;
 
+            Password = HashPassword(Password);
             if (clsUsersDataLayer.GetUserByUserNameAndPassword(ref UserID, ref PersonID, UserName, Password, ref isActive))
 
                 return new clsUsers(UserID, PersonID, Password, UserName, isActive);
@@ -91,6 +97,7 @@ namespace DVLD_BuisnessLayer
 
         private bool AddNewUser()
         {
+            Password = HashPassword(Password);
 
             this.UserID = clsUsersDataLayer.InsertUserAndReturnID(this.PersonID, this.UserName, this.Password, this.IsActive);
 
@@ -100,13 +107,39 @@ namespace DVLD_BuisnessLayer
 
         private bool UpdateUser()
         {
-            return clsUsersDataLayer.UpdateUserWhereID(this.UserID,this.PersonID, this.UserName, this.Password, this.IsActive);
+            if (this.IsPasswordChanged)
+            {
+                Password = HashPassword(Password);
+            }
+            return clsUsersDataLayer.UpdateUserWhereID(this.UserID, this.PersonID, this.UserName, this.Password, this.IsActive);
 
         }
 
         static public bool DeleteUser(int UserID)
         {
             return clsUsersDataLayer.DeleteUserByID(UserID);
+        }
+
+
+        public void ApplyPasswordChange()
+        {
+            this.IsPasswordChanged = true;
+        }
+
+        private static string HashPassword(string Password)
+        {
+            //SHA is Secutred Hash Algorithm.
+            // Create an instance of the SHA-256 algorithm
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                // Compute the hash value from the UTF-8 encoded input string
+                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(Password));
+
+
+                // Convert the byte array to a lowercase hexadecimal string
+                return BitConverter.ToString(hashBytes).Replace("-", "").ToLower();
+            }
+
         }
 
         public bool Save()

@@ -29,28 +29,28 @@
         private void InitializeComponent()
         {
             this.guna2ShadowPanel1 = new Guna.UI2.WinForms.Guna2ShadowPanel();
-            this.guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            this.guna2ShadowPanel2 = new Guna.UI2.WinForms.Guna2ShadowPanel();
-            this.guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.pnlContent = new Guna.UI2.WinForms.Guna2ShadowPanel();
-            this.guna2ContextMenuStrip1 = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
-            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnCurrentUser = new Guna.UI2.WinForms.Guna2Button();
-            this.pbPersonPhoto = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.guna2Button2 = new Guna.UI2.WinForms.Guna2Button();
+            this.guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.guna2Button6 = new Guna.UI2.WinForms.Guna2Button();
             this.btnDetain = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Button4 = new Guna.UI2.WinForms.Guna2Button();
             this.btnPeople = new Guna.UI2.WinForms.Guna2Button();
             this.btnApplications = new Guna.UI2.WinForms.Guna2Button();
+            this.guna2ShadowPanel2 = new Guna.UI2.WinForms.Guna2ShadowPanel();
+            this.guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.btnCurrentUser = new Guna.UI2.WinForms.Guna2Button();
+            this.guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.pbPersonPhoto = new Guna.UI2.WinForms.Guna2CirclePictureBox();
+            this.pnlContent = new Guna.UI2.WinForms.Guna2ShadowPanel();
+            this.guna2ContextMenuStrip1 = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.guna2ShadowPanel1.SuspendLayout();
             this.guna2CustomGradientPanel1.SuspendLayout();
             this.guna2ShadowPanel2.SuspendLayout();
-            this.guna2ContextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonPhoto)).BeginInit();
+            this.guna2ContextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // guna2ShadowPanel1
@@ -67,158 +67,6 @@
             this.guna2ShadowPanel1.ShadowDepth = 30;
             this.guna2ShadowPanel1.Size = new System.Drawing.Size(267, 819);
             this.guna2ShadowPanel1.TabIndex = 0;
-            // 
-            // guna2CustomGradientPanel1
-            // 
-            this.guna2CustomGradientPanel1.Controls.Add(this.guna2Button6);
-            this.guna2CustomGradientPanel1.Controls.Add(this.btnDetain);
-            this.guna2CustomGradientPanel1.Controls.Add(this.guna2Button4);
-            this.guna2CustomGradientPanel1.Controls.Add(this.btnPeople);
-            this.guna2CustomGradientPanel1.Controls.Add(this.btnApplications);
-            this.guna2CustomGradientPanel1.Location = new System.Drawing.Point(15, 22);
-            this.guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
-            this.guna2CustomGradientPanel1.Size = new System.Drawing.Size(235, 609);
-            this.guna2CustomGradientPanel1.TabIndex = 0;
-            // 
-            // guna2ShadowPanel2
-            // 
-            this.guna2ShadowPanel2.BackColor = System.Drawing.Color.Transparent;
-            this.guna2ShadowPanel2.Controls.Add(this.guna2HtmlLabel2);
-            this.guna2ShadowPanel2.Controls.Add(this.btnCurrentUser);
-            this.guna2ShadowPanel2.Controls.Add(this.guna2HtmlLabel1);
-            this.guna2ShadowPanel2.Controls.Add(this.pbPersonPhoto);
-            this.guna2ShadowPanel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.guna2ShadowPanel2.FillColor = System.Drawing.Color.White;
-            this.guna2ShadowPanel2.Location = new System.Drawing.Point(267, 0);
-            this.guna2ShadowPanel2.Name = "guna2ShadowPanel2";
-            this.guna2ShadowPanel2.Radius = 20;
-            this.guna2ShadowPanel2.ShadowColor = System.Drawing.Color.Black;
-            this.guna2ShadowPanel2.ShadowDepth = 30;
-            this.guna2ShadowPanel2.Size = new System.Drawing.Size(1243, 156);
-            this.guna2ShadowPanel2.TabIndex = 1;
-            // 
-            // guna2HtmlLabel2
-            // 
-            this.guna2HtmlLabel2.BackColor = System.Drawing.Color.Transparent;
-            this.guna2HtmlLabel2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2HtmlLabel2.ForeColor = System.Drawing.Color.Silver;
-            this.guna2HtmlLabel2.Location = new System.Drawing.Point(148, 90);
-            this.guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            this.guna2HtmlLabel2.Size = new System.Drawing.Size(353, 30);
-            this.guna2HtmlLabel2.TabIndex = 5;
-            this.guna2HtmlLabel2.Text = "Driving License Management System";
-            // 
-            // guna2HtmlLabel1
-            // 
-            this.guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2HtmlLabel1.Font = new System.Drawing.Font("Segoe UI Semibold", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2HtmlLabel1.ForeColor = System.Drawing.Color.DarkOrange;
-            this.guna2HtmlLabel1.Location = new System.Drawing.Point(148, 22);
-            this.guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            this.guna2HtmlLabel1.Size = new System.Drawing.Size(99, 52);
-            this.guna2HtmlLabel1.TabIndex = 4;
-            this.guna2HtmlLabel1.Text = "DVLD";
-            // 
-            // pnlContent
-            // 
-            this.pnlContent.BackColor = System.Drawing.Color.Transparent;
-            this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlContent.FillColor = System.Drawing.Color.White;
-            this.pnlContent.Location = new System.Drawing.Point(267, 156);
-            this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Radius = 20;
-            this.pnlContent.ShadowColor = System.Drawing.Color.Black;
-            this.pnlContent.ShadowDepth = 30;
-            this.pnlContent.Size = new System.Drawing.Size(1243, 663);
-            this.pnlContent.TabIndex = 2;
-            // 
-            // guna2ContextMenuStrip1
-            // 
-            this.guna2ContextMenuStrip1.BackColor = System.Drawing.Color.White;
-            this.guna2ContextMenuStrip1.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2ContextMenuStrip1.ImageScalingSize = new System.Drawing.Size(25, 26);
-            this.guna2ContextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem2,
-            this.toolStripMenuItem1,
-            this.toolStripMenuItem4});
-            this.guna2ContextMenuStrip1.Name = "guna2ContextMenuStrip1";
-            this.guna2ContextMenuStrip1.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
-            this.guna2ContextMenuStrip1.RenderStyle.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
-            this.guna2ContextMenuStrip1.RenderStyle.ColorTable = null;
-            this.guna2ContextMenuStrip1.RenderStyle.RoundedEdges = true;
-            this.guna2ContextMenuStrip1.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
-            this.guna2ContextMenuStrip1.RenderStyle.SelectionBackColor = System.Drawing.Color.Gold;
-            this.guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.Black;
-            this.guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
-            this.guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.guna2ContextMenuStrip1.Size = new System.Drawing.Size(229, 106);
-            // 
-            // toolStripMenuItem2
-            // 
-            this.toolStripMenuItem2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.toolStripMenuItem2.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(248, 34);
-            this.toolStripMenuItem2.Text = "Show Details";
-            this.toolStripMenuItem2.Click += new System.EventHandler(this.toolStripMenuItem2_Click);
-            // 
-            // toolStripMenuItem1
-            // 
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(248, 34);
-            this.toolStripMenuItem1.Text = "Edit";
-            this.toolStripMenuItem1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
-            // 
-            // toolStripMenuItem4
-            // 
-            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(248, 34);
-            this.toolStripMenuItem4.Text = "Sign Out";
-            this.toolStripMenuItem4.Click += new System.EventHandler(this.toolStripMenuItem4_Click);
-            // 
-            // btnCurrentUser
-            // 
-            this.btnCurrentUser.Animated = true;
-            this.btnCurrentUser.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(222)))), ((int)(((byte)(229)))));
-            this.btnCurrentUser.BorderRadius = 15;
-            this.btnCurrentUser.BorderThickness = 2;
-            this.btnCurrentUser.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCurrentUser.FillColor = System.Drawing.Color.White;
-            this.btnCurrentUser.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-            this.btnCurrentUser.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCurrentUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
-            this.btnCurrentUser.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-            this.btnCurrentUser.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
-            this.btnCurrentUser.Image = global::DVLD_Project.Properties.Resources.admin__1_;
-            this.btnCurrentUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnCurrentUser.ImageSize = new System.Drawing.Size(50, 50);
-            this.btnCurrentUser.Location = new System.Drawing.Point(886, 39);
-            this.btnCurrentUser.Margin = new System.Windows.Forms.Padding(4);
-            this.btnCurrentUser.Name = "btnCurrentUser";
-            this.btnCurrentUser.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(130)))));
-            this.btnCurrentUser.Size = new System.Drawing.Size(239, 76);
-            this.btnCurrentUser.TabIndex = 30;
-            this.btnCurrentUser.Tag = "Male";
-            this.btnCurrentUser.Text = "Current User ";
-            this.btnCurrentUser.Click += new System.EventHandler(this.btnMale_Click);
-            // 
-            // pbPersonPhoto
-            // 
-            this.pbPersonPhoto.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pbPersonPhoto.FillColor = System.Drawing.Color.Gray;
-            this.pbPersonPhoto.Image = global::DVLD_Project.Properties.Resources.Car_DVLD_Icon;
-            this.pbPersonPhoto.ImageRotate = 0F;
-            this.pbPersonPhoto.Location = new System.Drawing.Point(0, 0);
-            this.pbPersonPhoto.Name = "pbPersonPhoto";
-            this.pbPersonPhoto.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.pbPersonPhoto.Size = new System.Drawing.Size(142, 156);
-            this.pbPersonPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbPersonPhoto.TabIndex = 3;
-            this.pbPersonPhoto.TabStop = false;
             // 
             // guna2Button2
             // 
@@ -244,6 +92,18 @@
             this.guna2Button2.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.guna2Button2.TextOffset = new System.Drawing.Point(20, 0);
             this.guna2Button2.Click += new System.EventHandler(this.guna2Button2_Click);
+            // 
+            // guna2CustomGradientPanel1
+            // 
+            this.guna2CustomGradientPanel1.Controls.Add(this.guna2Button6);
+            this.guna2CustomGradientPanel1.Controls.Add(this.btnDetain);
+            this.guna2CustomGradientPanel1.Controls.Add(this.guna2Button4);
+            this.guna2CustomGradientPanel1.Controls.Add(this.btnPeople);
+            this.guna2CustomGradientPanel1.Controls.Add(this.btnApplications);
+            this.guna2CustomGradientPanel1.Location = new System.Drawing.Point(15, 22);
+            this.guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
+            this.guna2CustomGradientPanel1.Size = new System.Drawing.Size(235, 609);
+            this.guna2CustomGradientPanel1.TabIndex = 0;
             // 
             // guna2Button6
             // 
@@ -375,6 +235,146 @@
             this.btnApplications.TextOffset = new System.Drawing.Point(20, 0);
             this.btnApplications.Click += new System.EventHandler(this.btnApplications_Click);
             // 
+            // guna2ShadowPanel2
+            // 
+            this.guna2ShadowPanel2.BackColor = System.Drawing.Color.Transparent;
+            this.guna2ShadowPanel2.Controls.Add(this.guna2HtmlLabel2);
+            this.guna2ShadowPanel2.Controls.Add(this.btnCurrentUser);
+            this.guna2ShadowPanel2.Controls.Add(this.guna2HtmlLabel1);
+            this.guna2ShadowPanel2.Controls.Add(this.pbPersonPhoto);
+            this.guna2ShadowPanel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.guna2ShadowPanel2.FillColor = System.Drawing.Color.White;
+            this.guna2ShadowPanel2.Location = new System.Drawing.Point(267, 0);
+            this.guna2ShadowPanel2.Name = "guna2ShadowPanel2";
+            this.guna2ShadowPanel2.Radius = 20;
+            this.guna2ShadowPanel2.ShadowColor = System.Drawing.Color.Black;
+            this.guna2ShadowPanel2.ShadowDepth = 30;
+            this.guna2ShadowPanel2.Size = new System.Drawing.Size(1243, 156);
+            this.guna2ShadowPanel2.TabIndex = 1;
+            // 
+            // guna2HtmlLabel2
+            // 
+            this.guna2HtmlLabel2.BackColor = System.Drawing.Color.Transparent;
+            this.guna2HtmlLabel2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.guna2HtmlLabel2.ForeColor = System.Drawing.Color.Silver;
+            this.guna2HtmlLabel2.Location = new System.Drawing.Point(148, 90);
+            this.guna2HtmlLabel2.Name = "guna2HtmlLabel2";
+            this.guna2HtmlLabel2.Size = new System.Drawing.Size(353, 30);
+            this.guna2HtmlLabel2.TabIndex = 5;
+            this.guna2HtmlLabel2.Text = "Driving License Management System";
+            // 
+            // btnCurrentUser
+            // 
+            this.btnCurrentUser.Animated = true;
+            this.btnCurrentUser.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(222)))), ((int)(((byte)(229)))));
+            this.btnCurrentUser.BorderRadius = 15;
+            this.btnCurrentUser.BorderThickness = 2;
+            this.btnCurrentUser.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCurrentUser.FillColor = System.Drawing.Color.White;
+            this.btnCurrentUser.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnCurrentUser.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCurrentUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
+            this.btnCurrentUser.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnCurrentUser.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnCurrentUser.Image = global::DVLD_Project.Properties.Resources.admin__1_;
+            this.btnCurrentUser.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnCurrentUser.ImageSize = new System.Drawing.Size(50, 50);
+            this.btnCurrentUser.Location = new System.Drawing.Point(886, 39);
+            this.btnCurrentUser.Margin = new System.Windows.Forms.Padding(4);
+            this.btnCurrentUser.Name = "btnCurrentUser";
+            this.btnCurrentUser.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(130)))));
+            this.btnCurrentUser.Size = new System.Drawing.Size(239, 76);
+            this.btnCurrentUser.TabIndex = 30;
+            this.btnCurrentUser.Tag = "Male";
+            this.btnCurrentUser.Text = "Current User ";
+            this.btnCurrentUser.Click += new System.EventHandler(this.btnMale_Click);
+            // 
+            // guna2HtmlLabel1
+            // 
+            this.guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent;
+            this.guna2HtmlLabel1.Font = new System.Drawing.Font("Segoe UI Semibold", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.guna2HtmlLabel1.ForeColor = System.Drawing.Color.DarkOrange;
+            this.guna2HtmlLabel1.Location = new System.Drawing.Point(148, 22);
+            this.guna2HtmlLabel1.Name = "guna2HtmlLabel1";
+            this.guna2HtmlLabel1.Size = new System.Drawing.Size(99, 52);
+            this.guna2HtmlLabel1.TabIndex = 4;
+            this.guna2HtmlLabel1.Text = "DVLD";
+            // 
+            // pbPersonPhoto
+            // 
+            this.pbPersonPhoto.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pbPersonPhoto.FillColor = System.Drawing.Color.Gray;
+            this.pbPersonPhoto.Image = global::DVLD_Project.Properties.Resources.Car_DVLD_Icon;
+            this.pbPersonPhoto.ImageRotate = 0F;
+            this.pbPersonPhoto.Location = new System.Drawing.Point(0, 0);
+            this.pbPersonPhoto.Name = "pbPersonPhoto";
+            this.pbPersonPhoto.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
+            this.pbPersonPhoto.Size = new System.Drawing.Size(142, 156);
+            this.pbPersonPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbPersonPhoto.TabIndex = 3;
+            this.pbPersonPhoto.TabStop = false;
+            // 
+            // pnlContent
+            // 
+            this.pnlContent.BackColor = System.Drawing.Color.Transparent;
+            this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlContent.FillColor = System.Drawing.Color.White;
+            this.pnlContent.Location = new System.Drawing.Point(267, 156);
+            this.pnlContent.Name = "pnlContent";
+            this.pnlContent.Radius = 20;
+            this.pnlContent.ShadowColor = System.Drawing.Color.Black;
+            this.pnlContent.ShadowDepth = 30;
+            this.pnlContent.Size = new System.Drawing.Size(1243, 663);
+            this.pnlContent.TabIndex = 2;
+            // 
+            // guna2ContextMenuStrip1
+            // 
+            this.guna2ContextMenuStrip1.BackColor = System.Drawing.Color.White;
+            this.guna2ContextMenuStrip1.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.guna2ContextMenuStrip1.ImageScalingSize = new System.Drawing.Size(25, 26);
+            this.guna2ContextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem2,
+            this.toolStripMenuItem1,
+            this.toolStripMenuItem4});
+            this.guna2ContextMenuStrip1.Name = "guna2ContextMenuStrip1";
+            this.guna2ContextMenuStrip1.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(((int)(((byte)(151)))), ((int)(((byte)(143)))), ((int)(((byte)(255)))));
+            this.guna2ContextMenuStrip1.RenderStyle.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
+            this.guna2ContextMenuStrip1.RenderStyle.ColorTable = null;
+            this.guna2ContextMenuStrip1.RenderStyle.RoundedEdges = true;
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionArrowColor = System.Drawing.Color.White;
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionBackColor = System.Drawing.Color.Gold;
+            this.guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.Black;
+            this.guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
+            this.guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
+            this.guna2ContextMenuStrip1.Size = new System.Drawing.Size(229, 106);
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.toolStripMenuItem2.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(248, 34);
+            this.toolStripMenuItem2.Text = "Show Details";
+            this.toolStripMenuItem2.Click += new System.EventHandler(this.toolStripMenuItem2_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(248, 34);
+            this.toolStripMenuItem1.Text = "Edit";
+            this.toolStripMenuItem1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
+            // 
+            // toolStripMenuItem4
+            // 
+            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
+            this.toolStripMenuItem4.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(248, 34);
+            this.toolStripMenuItem4.Text = "Sign Out";
+            this.toolStripMenuItem4.Click += new System.EventHandler(this.toolStripMenuItem4_Click);
+            // 
             // frmMainMenu
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -395,8 +395,8 @@
             this.guna2CustomGradientPanel1.ResumeLayout(false);
             this.guna2ShadowPanel2.ResumeLayout(false);
             this.guna2ShadowPanel2.PerformLayout();
-            this.guna2ContextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pbPersonPhoto)).EndInit();
+            this.guna2ContextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 
 
-    public class clsPeople
-    {
+public class clsPeople
+{
     // int PersonID, ref string NationalNumber, ref string FirstName, ref string SecondName, ref string ThirdName, ref string LastName, ref byte Gender,
     // ref string email, ref string phone, ref string address, ref DateTime dateOfBirth, ref int countryID, ref string imagePath
 
@@ -26,9 +26,9 @@ using System.Threading.Tasks;
     public string Email { get; set; }
     public string Address { get; set; }
     public string PhoneNumber { get; set; }
-    public enum  enGender : byte { Male = 0 , Female = 1}
+    public enum enGender : byte { Male = 0, Female = 1 }
     public enGender Gender;
-    public DateTime DateOfBirth {  get; set; }
+    public DateTime DateOfBirth { get; set; }
     public int CountryID { get; set; }
     public string ImagePath { get; set; }
 
@@ -36,13 +36,20 @@ using System.Threading.Tasks;
     {
         get
         {
-            return FirstName + " " + SecondName + " "+ ThirdName +  " " + LastName;
+            return FirstName + " " + SecondName + " " + ThirdName + " " + LastName;
         }
     }
-    private enum enMode : byte { AddNew = 0 , Update = 1 }
+    private enum enMode : byte { AddNew = 0, Update = 1 }
     enMode Mode;
 
+    static clsLogging.Ilogger _ILogger;
+    public clsPeople(clsLogging.Ilogger Ilogger)
+    {
+        _ILogger = Ilogger;
 
+        clsPeopleDataConnetionLayer PD = new clsPeopleDataConnetionLayer(_ILogger);
+
+    }
     public clsPeople()
     {
         PersonID = 0;
@@ -62,8 +69,8 @@ using System.Threading.Tasks;
     //make this private so you force every one to make the object by using the find method
 
     protected clsPeople(int personID, string nationalNumber, string firstName, string secondName, string thirdName, string lastName,
-        string email, string address, string phoneNumber,  DateTime dateOfBirth,
-        int countryID, string imagePath , enGender genderType)
+        string email, string address, string phoneNumber, DateTime dateOfBirth,
+        int countryID, string imagePath, enGender genderType)
     {
         PersonID = personID;
         NationalNumber = nationalNumber;
@@ -74,16 +81,16 @@ using System.Threading.Tasks;
         Email = email;
         Address = address;
         PhoneNumber = phoneNumber;
-        Gender =genderType;
+        Gender = genderType;
         DateOfBirth = dateOfBirth;
         CountryID = countryID;
         ImagePath = imagePath;
         Mode = enMode.Update;
-       
+
     }
 
 
-    public  static clsPeople FindPersonByID(int PersonID)
+    public static clsPeople FindPersonByID(int PersonID)
     {
         string NationalNumber = string.Empty;
         string FirstName = string.Empty;
@@ -100,8 +107,8 @@ using System.Threading.Tasks;
 
 
 
-        if (clsPeopleDataConnetionLayer.GetPersonByID( PersonID, ref  NationalNumber, ref  FirstName, ref  SecondName, ref  ThirdName, ref  LastName, ref  GenderType,
-      ref  Email, ref  PhoneNumber, ref  Address, ref  dateTime, ref  CountryID, ref  ImagePath))
+        if (clsPeopleDataConnetionLayer.GetPersonByID(PersonID, ref NationalNumber, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref GenderType,
+      ref Email, ref PhoneNumber, ref Address, ref dateTime, ref CountryID, ref ImagePath))
 
             return new clsPeople(PersonID, NationalNumber, FirstName, SecondName, ThirdName, LastName, Email, Address, PhoneNumber,
               dateTime, CountryID, ImagePath, (enGender)GenderType);
@@ -130,7 +137,7 @@ using System.Threading.Tasks;
 
 
 
-        if (clsPeopleDataConnetionLayer.GetPersonByNationalNo(ref PersonID,  NationalNumber, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref GenderType,
+        if (clsPeopleDataConnetionLayer.GetPersonByNationalNo(ref PersonID, NationalNumber, ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref GenderType,
       ref Email, ref PhoneNumber, ref Address, ref dateTime, ref CountryID, ref ImagePath))
 
             return new clsPeople(PersonID, NationalNumber, FirstName, SecondName, ThirdName, LastName, Email, Address, PhoneNumber,
@@ -154,11 +161,17 @@ using System.Threading.Tasks;
     private bool AddNewPerson()
     {
 
-         this.PersonID = clsPeopleDataConnetionLayer.InsertPersonAndReturnID(this.NationalNumber, this.FirstName, this.SecondName, this.ThirdName,
-            this.LastName, (byte)this.Gender, this.Email, this.PhoneNumber, this.Address, this.DateOfBirth, this.CountryID, this.ImagePath);
+        this.PersonID = clsPeopleDataConnetionLayer.InsertPersonAndReturnID(this.NationalNumber, this.FirstName, this.SecondName, this.ThirdName,
+           this.LastName, (byte)this.Gender, this.Email, this.PhoneNumber, this.Address, this.DateOfBirth, this.CountryID, this.ImagePath);
 
-        return (this.PersonID != -1);
-        
+        if (this.PersonID != -1)
+        {
+            _ILogger.LogInformation("Person Added Successuflly with id " + this.PersonID);
+            return true;
+        }
+        else
+            return false;
+
     }
 
     private bool UpdatePerson()
@@ -168,7 +181,7 @@ using System.Threading.Tasks;
 
     }
 
-   static public bool DeletePerson(int PersonID)
+    static public bool DeletePerson(int PersonID)
     {
         return clsPeopleDataConnetionLayer.DeletePersonByID(PersonID);
     }
@@ -211,7 +224,7 @@ using System.Threading.Tasks;
         return clsPeopleDataConnetionLayer.IsExistPerson(NationalNumber);
     }
 
-    static public int GetPersonIDByNationalNumber(string NationalNumber) 
+    static public int GetPersonIDByNationalNumber(string NationalNumber)
     {
 
         return clsPeopleDataConnetionLayer.GetPersonIDByNationalNumber(NationalNumber);

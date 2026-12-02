@@ -35,7 +35,6 @@ namespace DVLD_Project
         clsPeople _Person;
         int _PersonID = -1;
 
-        string _OldFilePath;
         enum enMode
         {
             Add,
@@ -347,7 +346,8 @@ namespace DVLD_Project
                 // Trigger the event to send data back to the caller form.
                 DataBack?.Invoke(this, _Person.PersonID);
 
-                //Trigger the event to notify the PersonCardForm that the user has changed the 
+                //Trigger the event to notify the PersonCardForm that the
+                //has changed the 
                 //info of the person , so it Call the refersh person card function
                 SaveEditPerson?.Invoke();
 

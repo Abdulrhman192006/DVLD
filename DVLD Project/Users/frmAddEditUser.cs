@@ -225,11 +225,11 @@ namespace DVLD_Project.Users
             }
 
             //loop all over the text boxes to see if it have error providers set on it or no
-            if (!clsValidations.ValidateTextBoxesErrorProviders(pnlUserLoginInfo, errorProvider1))
-            {
-                MessageBox.Show("You Must Fill All The Required Fields", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            //if (!clsValidations.ValidateTextBoxesErrorProviders(pnlUserLoginInfo, errorProvider1))
+            //{
+            //    MessageBox.Show("You Must Fill All The Required Fields", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    return;
+            //}
 
             _User.UserName = txtUserName.Text.Trim();
             _User.PersonID = cntrlPersonCardWithFilter2.PersonID;
@@ -244,14 +244,11 @@ namespace DVLD_Project.Users
                     return;
                 }
 
-                //loop all over the text boxes to see if it have error providers set on it or no
-                if (!clsValidations.ValidateTextBoxesErrorProviders(pnChangePassword, errorProvider1))
-                    
-                {
-                    MessageBox.Show("Error : Change Password Fileds Are Not Correct", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
+     
 
+                //this will tell the BLL that user wants to change the password
+                //so that when updating it will know if it will hash the password or not
+                _User.ApplyPasswordChange();
 
             }
 
@@ -323,8 +320,8 @@ namespace DVLD_Project.Users
                 return;
 
             }
-                                                        //if he re-enters the same user name for the same current user it is permessible
-            if (clsUsers.IsUserExist(_User.UserName) && txtUserName.Text.Trim() != _User.UserName)
+               //if he re-enters the same user name for the same current user it is permessible                                        
+            if (txtUserName.Text.Trim() != _User.UserName && clsUsers.IsUserExist(_User.UserName))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtUserName, $"User Name Is Used By Another User");

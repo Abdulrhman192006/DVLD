@@ -9,9 +9,12 @@ using System.Threading.Tasks;
 
 public class clsPeopleDataConnetionLayer
 {
+   static clsLogging.Ilogger  _ILogger;
 
-
-
+   public clsPeopleDataConnetionLayer(clsLogging.Ilogger ILogger)
+    {
+        _ILogger = ILogger;
+    }
 
     public static bool GetPersonByID(int PersonID, ref string NationalNumber, ref string FirstName, ref string SecondName, ref string ThirdName, ref string LastName, ref byte Gender,
       ref string email, ref string phone, ref string address, ref DateTime dateOfBirth, ref int countryID, ref string imagePath)
@@ -269,7 +272,9 @@ public class clsPeopleDataConnetionLayer
 
         catch (Exception ex)
         {
-            //Console.WriteLine("Error :  " + ex.ToString());
+
+            _ILogger.LogError(ex, "Error in adding person");
+
             return -1;
         }
     }
