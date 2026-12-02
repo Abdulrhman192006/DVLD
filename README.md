@@ -1,6 +1,6 @@
 ## 📌 Quick Navigation
 
-- [Project Setup](#-project-setup)
+[⚙️ Project Setup & Installation](#project-setup)
 
 # DVLD – Driving & Vehicle License Department Management System
 
@@ -121,7 +121,7 @@ Implemented database operations include:
 
 The database connection settings are stored in the startup application's `App.config` file, allowing the connection string to be configured without hardcoding it throughout the Data Access Layer.
 
-
+<a id="project-setup"></a>
 ## ⚙️ Project Setup
 
 ## Getting started with setting up the project to run it 
