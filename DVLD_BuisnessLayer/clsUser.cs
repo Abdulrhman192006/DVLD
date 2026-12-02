@@ -81,6 +81,7 @@ namespace DVLD_BuisnessLayer
             int PersonID = -1;
             bool isActive = false;
 
+
             Password = HashPassword(Password);
             if (clsUsersDataLayer.GetUserByUserNameAndPassword(ref UserID, ref PersonID, UserName, Password, ref isActive))
 

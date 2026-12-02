@@ -61,7 +61,7 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool GetUserByUserName(ref int UserID, ref int PersonID,  string UserName, ref string Password,ref  bool IsActive)
+        public static bool GetUserByUserName(ref int UserID, ref int PersonID, string UserName, ref string Password, ref bool IsActive)
         {
 
             bool found = false;
@@ -111,7 +111,7 @@ namespace DVLD_DataAccess
 
         }
 
-        public static bool GetUserByUserNameAndPassword(ref int UserID, ref int PersonID, string UserName,  string Password, ref bool IsActive)
+        public static bool GetUserByUserNameAndPassword(ref int UserID, ref int PersonID, string UserName, string Password, ref bool IsActive)
         {
 
             bool found = false;
@@ -163,7 +163,7 @@ namespace DVLD_DataAccess
 
 
 
-        public static int InsertUserAndReturnID( int PersonID,   string UserName,   string Password,   bool IsActive)
+        public static int InsertUserAndReturnID(int PersonID, string UserName, string Password, bool IsActive)
         {
 
             //if the User is added we return the new User ID and then add it in the object in the 
@@ -220,7 +220,7 @@ namespace DVLD_DataAccess
         }
 
 
-        public static bool UpdateUserWhereID(int UserID,int PersonID, string UserName, string Password, bool IsActive)
+        public static bool UpdateUserWhereID(int UserID, int PersonID, string UserName, string Password, bool IsActive)
         {
 
 
@@ -436,7 +436,7 @@ DELETE FROM Users
 
         }
 
-        public static bool IsUserExistWithUserNameAndPassword(string UserName , string password)
+        public static bool IsUserExistWithUserNameAndPassword(string UserName, string password)
         {
             string Query = "select UserID from Users where UserName = @ID and Password = @Password";
 

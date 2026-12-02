@@ -10,6 +10,12 @@ using System.Web.Configuration;
 static class clsDataAccessSettings
 {
 
-    public static string ConnectionString = ConfigurationManager.ConnectionStrings["DVLD"].ConnectionString;
+    private const string ConnectionStringName = "DVLD";
+
+    public static readonly string ConnectionString =
+        ConfigurationManager.ConnectionStrings[ConnectionStringName]
+        ?.ConnectionString
+        ?? throw new ConfigurationErrorsException(
+            $"Connection string '{ConnectionStringName}' was not found.");
 }
 
