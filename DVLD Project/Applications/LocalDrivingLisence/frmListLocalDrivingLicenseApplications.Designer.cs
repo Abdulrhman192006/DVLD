@@ -77,7 +77,7 @@
             this.guna2ShadowPanel1.ShadowColor = System.Drawing.Color.Black;
             this.guna2ShadowPanel1.ShadowDepth = 70;
             this.guna2ShadowPanel1.ShadowShift = 2;
-            this.guna2ShadowPanel1.Size = new System.Drawing.Size(1290, 784);
+            this.guna2ShadowPanel1.Size = new System.Drawing.Size(1290, 817);
             this.guna2ShadowPanel1.TabIndex = 3;
             // 
             // guna2ShadowPanel4
@@ -297,7 +297,7 @@
             this.guna2ShadowPanel2.Name = "guna2ShadowPanel2";
             this.guna2ShadowPanel2.Radius = 20;
             this.guna2ShadowPanel2.ShadowColor = System.Drawing.Color.Black;
-            this.guna2ShadowPanel2.Size = new System.Drawing.Size(1210, 500);
+            this.guna2ShadowPanel2.Size = new System.Drawing.Size(1210, 531);
             this.guna2ShadowPanel2.TabIndex = 0;
             // 
             // lbNoRecords
@@ -355,7 +355,7 @@
             this.dgvLocalLicenseApplication.RowHeadersVisible = false;
             this.dgvLocalLicenseApplication.RowHeadersWidth = 50;
             this.dgvLocalLicenseApplication.RowTemplate.Height = 40;
-            this.dgvLocalLicenseApplication.Size = new System.Drawing.Size(1210, 500);
+            this.dgvLocalLicenseApplication.Size = new System.Drawing.Size(1210, 531);
             this.dgvLocalLicenseApplication.TabIndex = 0;
             this.dgvLocalLicenseApplication.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
             this.dgvLocalLicenseApplication.ThemeStyle.AlternatingRowsStyle.SelectionBackColor = System.Drawing.Color.Gold;
@@ -394,7 +394,7 @@
             this.guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(37)))), ((int)(((byte)(41)))));
             this.guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro;
             this.guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            this.guna2ContextMenuStrip1.Size = new System.Drawing.Size(357, 192);
+            this.guna2ContextMenuStrip1.Size = new System.Drawing.Size(357, 164);
             this.guna2ContextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.guna2ContextMenuStrip1_Opening);
             // 
             // toolStripMenuItem1
@@ -443,7 +443,7 @@
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1290, 784);
+            this.ClientSize = new System.Drawing.Size(1290, 817);
             this.Controls.Add(this.guna2ShadowPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmListLocalDrivingLicenseApplications";

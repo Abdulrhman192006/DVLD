@@ -92,7 +92,7 @@ namespace DVLD_Project.Applications.LocalDrivingLicense
 
             //Here we make a query to get the New Local Driving License application fees
             decimal ApplicationTypeFee = 0;
-            if (clsApplicationTypes.GetApplicationTypeFees((int)clsApplications.enApplicationType.NewInternationalLicense, ref ApplicationTypeFee))
+            if (clsApplicationTypes.GetApplicationTypeFees((int)clsApplications.enApplicationType.NewDrivingLicense, ref ApplicationTypeFee))
             {
                 lbAppFees.Text = ApplicationTypeFee.ToString() + " SAR ";
             }
