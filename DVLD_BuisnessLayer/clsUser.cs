@@ -127,7 +127,7 @@ namespace DVLD_BuisnessLayer
             this.IsPasswordChanged = true;
         }
 
-        private static string HashPassword(string Password)
+        public static string HashPassword(string Password)
         {
             //SHA is Secutred Hash Algorithm.
             // Create an instance of the SHA-256 algorithm

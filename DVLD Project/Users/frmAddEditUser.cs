@@ -23,7 +23,7 @@ namespace DVLD_Project.Users
     {
         clsUsers _User;
         int _UserID;
-        enum Mode { Add , Update , CurrentUserUpdate}
+        enum Mode { Add, Update, CurrentUserUpdate }
         Mode _enMode;
 
         public delegate void DataBackEventHandler(object sender, int UserID);
@@ -50,17 +50,17 @@ namespace DVLD_Project.Users
         }
         public frmAddEditUser(clsUsers CurrentUser)
         {
-                 //if this constructor is used
-                 //then it will pass the Current User to update it
-                InitializeComponent();
+            //if this constructor is used
+            //then it will pass the Current User to update it
+            InitializeComponent();
 
-                _User = CurrentUser;
-                _enMode = Mode.CurrentUserUpdate;
+            _User = CurrentUser;
+            _enMode = Mode.CurrentUserUpdate;
 
         }
 
 
-        private void  _DisableEditingPasswordTextBoxes()
+        private void _DisableEditingPasswordTextBoxes()
         {
             txtPassWord.Enabled = false;
             txtAnotherPassword.Visible = false;
@@ -75,9 +75,9 @@ namespace DVLD_Project.Users
 
             //Disable Editing Password text box
             _DisableEditingPasswordTextBoxes();
-           //and enabling the label link for changing the password
-           llChangePassword.Visible = true;
-           llChangePassword.Enabled = true;
+            //and enabling the label link for changing the password
+            llChangePassword.Visible = true;
+            llChangePassword.Enabled = true;
 
             //Load Person Card and Disable The Filter Control So No one can change it
             cntrlPersonCardWithFilter2.LoadPerson(_User.PersonID);
@@ -86,11 +86,11 @@ namespace DVLD_Project.Users
             lbUserID.Text = _User.UserID.ToString();
 
             txtUserName.Text = _User.UserName;
-            txtPassWord.Text = _User.Password;
+            txtPassWord.Text = "****************";//do not show the hashed password , only stored in the data base
 
             txtAnotherPassword.Text = _User.Password;
 
-            if(_User.IsActive)
+            if (_User.IsActive)
                 chbActive.Checked = true;
             else
                 chbActive.Checked = false;
@@ -108,7 +108,7 @@ namespace DVLD_Project.Users
         {
             //Here we just pass the current user to update 
             //without finding the user in the database
-            if(_enMode == Mode.CurrentUserUpdate)
+            if (_enMode == Mode.CurrentUserUpdate)
             {
                 if (_User == null)
                 {
@@ -131,10 +131,10 @@ namespace DVLD_Project.Users
             else
             {
                 _User = clsUsers.FindUserByID(_UserID);
-                if( _User == null)
+                if (_User == null)
                 {
-                    MessageBox.Show("Error Loading Form : User Is Not Found, the form will be closed","Error"
-                        ,MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    MessageBox.Show("Error Loading Form : User Is Not Found, the form will be closed", "Error"
+                        , MessageBoxButtons.OK, MessageBoxIcon.Error);
                     this.Close();
                     return;
                 }
@@ -176,7 +176,7 @@ namespace DVLD_Project.Users
 
             if (string.IsNullOrWhiteSpace(textBox.Text))
             {
-                    errorProvider1.SetError(textBox, $"{textBox.Tag} Field Is Required!");
+                errorProvider1.SetError(textBox, $"{textBox.Tag} Field Is Required!");
             }
             else
             {
@@ -237,14 +237,14 @@ namespace DVLD_Project.Users
 
             if (chbApplyPassword.Checked)
             {
-                
+
                 if (!_ValidateChangePassword())
                 {
                     MessageBox.Show("Error : Change Password Fileds Are Not Correct", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-     
+
 
                 //this will tell the BLL that user wants to change the password
                 //so that when updating it will know if it will hash the password or not
@@ -252,9 +252,22 @@ namespace DVLD_Project.Users
 
             }
 
+            //in case we are in add mode that means the new password will be taken from the text box
+            if (_enMode == Mode.Add)
+            {
+                _User.Password = txtPassWord.Text.Trim();
+            }
 
-            _User.Password = chbApplyPassword.Checked ?
-                txtConfirmPassword.Text : txtPassWord.Text;
+            //in case we are in the update mode which means the data of the user are loaded
+            else
+            {
+                //In case user updated his password successfully then we change the password to the confirm password txt box
+                if (chbApplyPassword.Checked)
+                {
+                    _User.Password = txtConfirmPassword.Text.Trim();
+
+                }
+            }
 
             if (_User.Save())
             {
@@ -262,10 +275,10 @@ namespace DVLD_Project.Users
                 lbUserID.Text = _User.UserID.ToString();
 
                 //Saving the changes on the current user
-                if(_User.UserID == clsCurrentUser.User.UserID)
-                clsCurrentUser.User = _User;
+                if (_User.UserID == clsCurrentUser.User.UserID)
+                    clsCurrentUser.User = _User;
 
-                MessageBox.Show("User Saved Successfully","Saved",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("User Saved Successfully", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 DataBack?.Invoke(this, _User.UserID);
 
@@ -286,8 +299,10 @@ namespace DVLD_Project.Users
         }
         private bool _ValidateChangePassword()
         {
+            //hash the Current Password to check wither it equals to the current users password
 
-            if (txtCurrentPassword.Text != _User.Password)
+            string CurrentHashedPassword = clsUsers.HashPassword(txtCurrentPassword.Text.Trim());
+            if (CurrentHashedPassword != _User.Password)
             {
                 errorProvider1.SetError(txtCurrentPassword, $"Paassword is not correct!");
                 return false;
@@ -320,7 +335,7 @@ namespace DVLD_Project.Users
                 return;
 
             }
-               //if he re-enters the same user name for the same current user it is permessible                                        
+            //if he re-enters the same user name for the same current user it is permessible                                        
             if (txtUserName.Text.Trim() != _User.UserName && clsUsers.IsUserExist(_User.UserName))
             {
                 e.Cancel = true;
